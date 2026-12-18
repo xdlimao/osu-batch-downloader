@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "osu! Batch Beatmap Downloader",
+  "version": "1.1.0",
+  "description": "Baixa beatmaps do osu! em lote clicando no botão de download da página.",
+  "permissions": ["downloads", "storage", "scripting", "tabs"],
+  "host_permissions": ["https://osu.ppy.sh/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "osu! Batch Downloader"
+  }
+}

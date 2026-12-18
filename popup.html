@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>osu! Batch Downloader</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>osu! Batch Downloader</h1>
+      <span id="loginStatus" class="badge checking">Verificando login...</span>
+    </header>
+
+    <label for="links">Cole os links (ou IDs) dos beatmaps:</label>
+    <textarea
+      id="links"
+      placeholder="https://osu.ppy.sh/beatmapsets/1089606#osu/2279950&#10;https://osu.ppy.sh/beatmapsets/1110760&#10;https://osu.ppy.sh/beatmapsets/1015463/download"
+    ></textarea>
+
+    <div class="options">
+      <label class="checkbox-label">
+        <input type="checkbox" id="noVideo" checked />
+        <span>Baixar <strong>sem vídeo</strong> (<code>?noVideo=1</code>)</span>
+      </label>
+
+      <label class="timeout-label">
+        <span>Timeout (seg):</span>
+        <input type="number" id="delaySec" min="1" max="60" value="3" />
+      </label>
+    </div>
+
+    <div class="actions">
+      <button id="startBtn" class="btn primary">Iniciar Downloads</button>
+      <button id="cancelBtn" class="btn danger" disabled>Cancelar</button>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-bar">
+        <div id="progressFill" class="progress-fill"></div>
+      </div>
+      <div id="progressText" class="progress-text">Aguardando links...</div>
+    </div>
+
+    <div id="log" class="log"></div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
